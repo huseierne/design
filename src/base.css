@@ -1,0 +1,5 @@
+/** Global styles that are not tied to one component. */
+body {
+  font-family: var(--ds-font-family), sans-serif;
+  margin: 0;
+}

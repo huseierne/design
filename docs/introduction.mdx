@@ -1,0 +1,29 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Logo } from '../src/logo/logo.react';
+
+<Meta title="Introduction" />
+
+{/* The front page. The links open the other pages in the whole window, also when Storybook runs in a subfolder. */}
+
+<Unstyled>
+  <div style={{ display: 'grid', gap: 'var(--ds-size-6)', paddingBlock: 'var(--ds-size-12)', maxWidth: '40rem' }}>
+    <Logo style={{ '--huseierne-logo-height': 'var(--ds-size-22)', justifySelf: 'start' }} />
+    <h1 className="ds-heading" data-size="xl">Huseierne Design</h1>
+    <p className="ds-paragraph" data-size="lg">{"Huseierne's visual identity and design system in one place. Everything you need so that what we make looks and sounds like Huseierne."}</p>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ds-size-3)' }}>
+      <a className="ds-button" data-variant="secondary" href="./?path=/docs/identity--docs" target="_top">Identity</a>
+      <a className="ds-button" data-variant="secondary" href="./?path=/docs/branding--docs" target="_top">Branding</a>
+      <a className="ds-button" data-variant="secondary" href="./?path=/docs/design-system-introduction--docs" target="_top">Design system</a>
+    </div>
+  </div>
+</Unstyled>
+
+## What is here?
+
+- **Identity:** what makes Huseierne recognisable, such as the logo, colors, typography, images and how we write.
+- **Branding:** how the identity is used in practice, in templates, e-mail signatures, ads and print.
+- **Design system:** the components and design tokens we build digital services with, on top of [Designsystemet](https://designsystemet.no).
+
+## Work in progress
+
+These pages are new and will grow. The design system is already in use; Identity and Branding are filled in as we go.

@@ -1,0 +1,46 @@
+# Builds Storybook and publishes it to GitHub Pages on every push to main.
+name: Storybook
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push waits instead of cancelling a running deploy
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: |
+          corepack enable
+          yarn install --immutable
+        env:
+          # Browsers are only needed for the story tests, not the build
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - run: yarn build:storybook
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: storybook-static
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

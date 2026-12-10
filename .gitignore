@@ -1,0 +1,15 @@
+node_modules
+dist
+storybook-static
+*.tsbuildinfo
+.DS_Store
+*.log
+.pnp.*
+
+# Yarn 4 (no zero-installs; Yarn itself comes from corepack via packageManager)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

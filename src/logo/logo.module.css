@@ -1,0 +1,24 @@
+/**
+ * The Huseierne logo.
+ *
+ * The wordmark is `currentColor` and follows the text color of the theme.
+ * The house blocks keep the brand colors in every color scheme.
+ */
+@layer huseierne.components {
+  .logo {
+    /* 56px, as in Huseierne.WorkPlatform. Set it to resize the logo. */
+    --huseierne-logo-height: var(--ds-size-14);
+
+    display: inline-flex;
+    align-items: flex-end;
+    height: var(--huseierne-logo-height);
+    color: var(--ds-color-neutral-text-default);
+
+    & svg {
+      display: block;
+      flex-shrink: 0;
+      height: 100%;
+      width: auto;
+    }
+  }
+}

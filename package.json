@@ -1,0 +1,93 @@
+{
+  "name": "@huseierne/design",
+  "version": "0.0.0",
+  "description": "Huseierne design system, built on Designsystemet",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "dist",
+    "designsystemet/types.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./react/colors": {
+      "types": "./dist/react-colors.d.ts",
+      "default": "./dist/react-colors.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "dev:lib": "yarn build && concurrently --kill-others --names lib,storybook --prefix-colors cyan,magenta \"vite build --watch --emptyOutDir=false\" \"yarn dev\"",
+    "build:storybook": "storybook build -o storybook-static",
+    "build:theme": "designsystemet --config designsystemet.config.json",
+    "copy:ds-stories": "node scripts/copy-designsystemet-stories.mjs",
+    "test": "storybook tools test run",
+    "types": "tsc --noEmit",
+    "lint": "biome check",
+    "lint:fix": "biome check --write"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@digdir/designsystemet-react": "^1.25.0",
+    "@digdir/designsystemet-types": "^1.25.0",
+    "@digdir/designsystemet-web": "^1.25.0",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "@digdir/designsystemet": "^1.25.0",
+    "@digdir/designsystemet-css": "^1.25.0",
+    "@navikt/aksel-icons": "^8.24.0",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "concurrently": "^10.1.0",
+    "playwright": "1.65.2",
+    "postcss": "8.5.34",
+    "postcss-nesting": "14.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-dropzone": "20.2.1",
+    "storybook": "11.0.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vitest": "5.1.2"
+  },
+  "dependenciesMeta": {
+    "esbuild": {
+      "built": false
+    }
+  }
+}

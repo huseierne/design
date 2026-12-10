@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Design system/Introduction" />
+
+# Design system
+
+Huseierne Design is built on [Designsystemet](https://designsystemet.no), with Huseierne's colors, font and components of our own. The components are accessible and tested, and work with and without React.
+
+## How it is built
+
+The design system itself is CSS and class names, so it works in any framework, also in templates in a CMS. Load the stylesheet once, and write the HTML:
+
+```html
+<link rel="stylesheet" href=".../@huseierne/design/dist/style.css" />
+
+<button class="ds-button" data-variant="secondary">Click me</button>
+```
+
+The React components are a thin layer on top, which sets the class names for you:
+
+```tsx
+import { Button, Logo } from '@huseierne/design/react';
+
+<Button variant='secondary'>Click me</Button>;
+<Logo variant='wordmark' />;
+```
+
+## In the menu
+
+- **Components:** our own components. Each has a page with HTML to copy, and those with a React component also a page for it.
+- **Designsystemet:** every component of Designsystemet, with its own examples, in Huseierne's theme.
+
+## A new component?
+
+Go through the questions in order, and stop at the first yes:
+
+1. **Does Designsystemet have it?** Use it as it is.
+2. **Is it a Designsystemet component with a different look or an extra variant?** Extend it with CSS.
+3. **Does Designsystemet not have it?** Create it, from Designsystemet's components where you can.
+
+The details for developers are in `README.md` and `CONTRIBUTING.md` in the repository.

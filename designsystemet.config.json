@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/@digdir/designsystemet/dist/config.schema.json",
+  "output": [
+    { "type": "css", "dir": "./designsystemet" },
+    { "type": "types", "dir": "./designsystemet" }
+  ],
+  "themes": {
+    "huseierne": {
+      "colors": {
+        "primary": "#8CC5BB",
+        "accent": "#F4C300",
+        "extra1": "#F4C300",
+        "extra2": "#FF9B7C",
+        "neutral": "#102622"
+      },
+      "borderRadius": 9999,
+      "typography": {
+        "fontFamily": "Work Sans"
+      }
+    }
+  }
+}
