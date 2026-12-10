@@ -6,7 +6,7 @@
  */
 @layer huseierne.components {
   .logo {
-    /* 56px, as in Huseierne.WorkPlatform. Set it to resize the logo. */
+    /* 56px by default. Set it to resize the logo. */
     --huseierne-logo-height: var(--ds-size-14);
 
     display: inline-flex;

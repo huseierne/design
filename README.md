@@ -1,6 +1,6 @@
 # Huseierne Design
 
-The design system for Huseierne, built on top of [Designsystemet](https://designsystemet.no). Scaffolded from [designsystemet/starter](https://github.com/designsystemet/starter); used by Huseierne.WorkPlatform as the package `@huseierne/design`.
+The design system for Huseierne, built on top of [Designsystemet](https://designsystemet.no). Scaffolded from [designsystemet/starter](https://github.com/designsystemet/starter). The package is `@huseierne/design`.
 
 Designsystemet gives you accessible components, design tokens and a theme generated from your own colors. This repo shows a good way to add what is specific to your organisation: your own theme, and components that extend or add to the ones from Designsystemet.
 
@@ -199,7 +199,7 @@ If Designsystemet has the component, it is already in `@huseierne/design/react`.
 
 ## Use the design system in an application
 
-The package is not published. Huseierne.WorkPlatform has this repo as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) in its `design/` folder, pinned to one commit, and depends on it with `"@huseierne/design": "portal:../design"`. It uses the built `dist/`, so `design/` is built before the application.
+The package is not published. An application adds this repo as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), for example in a `design/` folder pinned to one commit, and depends on it with `"@huseierne/design": "portal:../design"`. It uses the built `dist/`, so build `design/` before the application.
 
 To see changes in the application while you make them, run this in `design/`. It rebuilds `dist/` on every save, and the application picks it up. It also starts Storybook on port 6006:
 
@@ -209,7 +209,7 @@ yarn dev:lib
 
 The type files are only made by `yarn build`, which `yarn dev:lib` runs once at the start. Restart it after changing props or types.
 
-Inside `design/`, git works on this repo, not on WorkPlatform. Merge a change here before the WorkPlatform change that points at it.
+Inside `design/`, git works on this repo, not on the application. Merge a change here before the application change that points at it.
 
 Import the stylesheet once. It includes Designsystemet's CSS and your theme, so applications should not import `@digdir/designsystemet-css` themselves.
 
